@@ -51,9 +51,9 @@ async def test_reset_wipes_and_inserts_fixture(db_session: AsyncSession):
     txns = (await db_session.execute(select(Transaction))).scalars().all()
     assert len(txns) >= 500
 
-    # All 5 accounts exist
+    # All 6 accounts exist
     accts = (await db_session.execute(select(Account))).scalars().all()
-    assert len(accts) == 5
+    assert len(accts) == 6
 
     # All 2 dashboards exist with 6 panels
     dashes = (await db_session.execute(select(Dashboard))).scalars().all()
@@ -234,3 +234,50 @@ async def test_reset_wipes_budgets(db_session: AsyncSession):
         settings.finance_manager_demo_mode = original
 
     assert (await db_session.execute(select(Budget))).scalars().all() == []
+
+
+@pytest.mark.asyncio
+async def test_reset_populates_asset_breakdown(raw_client, db_session, monkeypatch):
+    """Demo visitors see funded cash, investments, and retirement accounts."""
+    from app.demo.reset import _run_reset
+    from app.utils.jwt_tokens import encode_access_token
+
+    monkeypatch.setattr(settings, "finance_manager_demo_mode", True)
+    monkeypatch.setattr(
+        settings, "jwt_signing_secret", "demo-reset-test-secret-32-characters"
+    )
+    await _run_reset(db_session)
+    headers = {"Authorization": f"Bearer {encode_access_token(user_id='user-alice')}"}
+    response = await raw_client.get("/api/accounts", headers=headers)
+    assert response.status_code == 200
+    accounts = response.json()
+    expected = {
+        "acct-alice-checking": "cash",
+        "acct-alice-savings": "cash",
+        "acct-ben-checking": "cash",
+        "acct-401k": "retirement",
+        "acct-alice-brokerage": "investments",
+        "acct-joint-card": None,
+    }
+    assert {a["id"]: a["assetCategory"] for a in accounts} == expected
+    totals = {"cash": 0, "investments": 0, "retirement": 0}
+    for account in accounts:
+        if account["type"] != "asset":
+            continue
+        balances = (
+            await raw_client.get(
+                f"/api/accounts/{account['id']}/balances", headers=headers
+            )
+        ).json()
+        assert len(balances) > 1
+        assert balances[0]["balance"] > 0
+        totals[account["assetCategory"]] += balances[0]["balance"]
+    assert all(total > 0 for total in totals.values())
+    summary = (await raw_client.get("/api/net-worth/summary", headers=headers)).json()
+    assert summary["totalAssets"] == pytest.approx(sum(totals.values()))
+    alice_accounts = (
+        await raw_client.get("/api/accounts?userId=user-alice", headers=headers)
+    ).json()
+    assert {a["assetCategory"] for a in alice_accounts if a["type"] == "asset"} == set(
+        totals
+    )

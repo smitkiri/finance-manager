@@ -189,6 +189,7 @@ async def _insert_fixture(db: AsyncSession, fixture: dict[str, Any]) -> None:
                 created_by_user_id=created_by,
                 name=a["name"],
                 type=a["type"],
+                asset_category=a.get("asset_category"),
             )
         )
 

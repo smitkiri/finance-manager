@@ -44,6 +44,7 @@ ACCT_ALICE_SAVINGS = "acct-alice-savings"
 ACCT_BEN_CHECKING = "acct-ben-checking"
 ACCT_JOINT_CARD = "acct-joint-card"
 ACCT_401K = "acct-401k"
+ACCT_ALICE_BROKERAGE = "acct-alice-brokerage"
 
 SRC_CHASE = "src-chase"
 SRC_AMEX = "src-amex"
@@ -103,18 +104,21 @@ ACCOUNTS = [
         "user_id": USER_ALICE,
         "name": "Alice Checking",
         "type": "asset",
+        "asset_category": "cash",
     },
     {
         "id": ACCT_ALICE_SAVINGS,
         "user_id": USER_ALICE,
         "name": "Alice Savings",
         "type": "asset",
+        "asset_category": "cash",
     },
     {
         "id": ACCT_BEN_CHECKING,
         "user_id": USER_BEN,
         "name": "Ben Checking",
         "type": "asset",
+        "asset_category": "cash",
     },
     {
         "id": ACCT_JOINT_CARD,
@@ -127,6 +131,14 @@ ACCOUNTS = [
         "user_id": USER_ALICE,
         "name": "Alice 401k",
         "type": "asset",
+        "asset_category": "retirement",
+    },
+    {
+        "id": ACCT_ALICE_BROKERAGE,
+        "user_id": USER_ALICE,
+        "name": "Alice Brokerage",
+        "type": "asset",
+        "asset_category": "investments",
     },
 ]
 
@@ -1056,6 +1068,7 @@ add_balances(ACCT_ALICE_SAVINGS, 22000.00, 400)
 add_balances(ACCT_BEN_CHECKING, 5200.00, 600)
 add_balances(ACCT_JOINT_CARD, -1800.00, 500)
 add_balances(ACCT_401K, 48000.00, 1200)
+add_balances(ACCT_ALICE_BROKERAGE, 18500.00, 700)
 
 
 # ---------- Dashboards ----------
