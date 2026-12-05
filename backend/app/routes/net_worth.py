@@ -70,6 +70,7 @@ async def create_account(
         created_by_user_id=body.userId,
         name=body.name,
         type=body.type,
+        asset_category=body.assetCategory,
     )
     db.add(account)
     await db.commit()
@@ -95,6 +96,10 @@ async def update_account(
 
     account.name = body.name
     account.type = body.type
+    if body.type == "liability":
+        account.asset_category = None
+    elif "assetCategory" in body.model_fields_set:
+        account.asset_category = body.assetCategory
     account.updated_at = datetime.now(UTC).replace(tzinfo=None)
     await db.commit()
     await db.refresh(account)

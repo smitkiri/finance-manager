@@ -4,6 +4,7 @@ import type { Account, NetWorthSummary, NetWorthHistory, User } from '../../type
 import { ApiClient } from '../../utils/apiClient';
 import { Sheet } from '../ui/Sheet';
 import { NetWorthKpis } from './NetWorthKpis';
+import { AssetBreakdown } from './AssetBreakdown';
 import type { UserGroup } from './AccountList';
 import { AccountList } from './AccountList';
 import { BalanceChart } from './BalanceChart';
@@ -453,6 +454,8 @@ export const NetWorth: React.FC<NetWorthProps> = ({ selectedUserId, users }) => 
             netWorthChange={netWorthChange}
             formatCurrency={formatCurrency}
           />
+
+          <AssetBreakdown accounts={accounts} formatCurrency={formatCurrency} />
 
           {/* Net worth history chart */}
           <BalanceChart history={history} formatCurrency={formatCurrency} formatDate={formatDate} />

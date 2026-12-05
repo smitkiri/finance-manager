@@ -175,11 +175,13 @@ export interface Report {
 }
 
 // Net Worth types
+export type AssetCategory = 'cash' | 'investments' | 'retirement';
 export interface Account {
   id: string;
   userId: string;
   name: string;
   type: 'asset' | 'liability';
+  assetCategory?: AssetCategory | null;
   createdAt: string;
   updatedAt: string;
   currentBalance?: number;

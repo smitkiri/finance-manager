@@ -28,6 +28,7 @@ class Account(TimestampMixin, Base):
     )
     name: Mapped[str] = mapped_column(String(255))
     type: Mapped[str] = mapped_column(String(20))
+    asset_category: Mapped[str | None] = mapped_column(String(20))
 
     balances = relationship(
         "AccountBalance", back_populates="account", cascade="all, delete-orphan"
@@ -35,6 +36,12 @@ class Account(TimestampMixin, Base):
 
     __table_args__ = (
         CheckConstraint("type IN ('asset', 'liability')", name="accounts_type_check"),
+        CheckConstraint(
+            "asset_category IS NULL OR "
+            "(type = 'asset' AND "
+            "asset_category IN ('cash', 'investments', 'retirement'))",
+            name="accounts_asset_category_check",
+        ),
         Index("idx_accounts_household", "household_id"),
         Index("idx_accounts_created_by", "created_by_user_id"),
     )

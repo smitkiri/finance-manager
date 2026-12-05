@@ -400,3 +400,28 @@ class TestTransferGroupBackup:
         await db_session.refresh(lg_out)
         assert lg_out.transfer_group_id is not None
         assert lg_out.effective_amount == Decimal("0.00")
+
+
+async def test_restore_preserves_asset_category(client: AsyncClient):
+    backup = {
+        "accounts": [
+            {
+                "id": "categorized-backup",
+                "name": "IRA",
+                "type": "asset",
+                "asset_category": "retirement",
+            },
+            {"id": "legacy-backup", "name": "Old account", "type": "asset"},
+        ]
+    }
+    response = await client.post(
+        "/api/restore",
+        files={"backupFile": ("backup.json", json.dumps(backup), "application/json")},
+    )
+    assert response.status_code == 200
+    accounts = {a["id"]: a for a in (await client.get("/api/accounts")).json()}
+    assert accounts["categorized-backup"]["assetCategory"] == "retirement"
+    assert accounts["legacy-backup"]["assetCategory"] is None
+    exported = (await client.get("/api/backup")).json()
+    accounts = {a["id"]: a for a in exported["accounts"]}
+    assert accounts["categorized-backup"]["asset_category"] == "retirement"
