@@ -13,7 +13,15 @@ import {
 } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import type { User, Source, StandardizedColumn, Account, ImportSession } from '../../types';
+import type {
+  User,
+  Source,
+  StandardizedColumn,
+  Account,
+  ImportSession,
+  AssetCategory,
+} from '../../types';
+import { assetCategoryLabels } from '../networth/assetCategories';
 import { ApiClient } from '../../utils/apiClient';
 import { BackupManager } from './BackupManager';
 import { HouseholdSection } from '../settings/HouseholdSection';
@@ -101,6 +109,8 @@ export const Settings: React.FC<SettingsProps> = ({
   const [accountsLoading, setAccountsLoading] = useState(false);
   const [newAccountName, setNewAccountName] = useState('');
   const [newAccountType, setNewAccountType] = useState<'asset' | 'liability'>('asset');
+  const [newAssetCategory, setNewAssetCategory] = useState<AssetCategory | ''>('');
+  const [editAssetCategory, setEditAssetCategory] = useState<AssetCategory | ''>('');
   const [newAccountUserId, setNewAccountUserId] = useState('');
   const [editingAccountId, setEditingAccountId] = useState<string | null>(null);
   const [editAccountName, setEditAccountName] = useState('');
@@ -174,6 +184,7 @@ export const Settings: React.FC<SettingsProps> = ({
       userId: newAccountUserId,
       name: newAccountName.trim(),
       type: newAccountType,
+      assetCategory: newAccountType === 'asset' ? newAssetCategory || null : null,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -186,6 +197,7 @@ export const Settings: React.FC<SettingsProps> = ({
     setEditingAccountId(account.id);
     setEditAccountName(account.name);
     setEditAccountType(account.type);
+    setEditAssetCategory(account.assetCategory ?? '');
   };
 
   const handleSaveEditAccount = async () => {
@@ -196,6 +208,7 @@ export const Settings: React.FC<SettingsProps> = ({
       ...original,
       name: editAccountName.trim(),
       type: editAccountType,
+      assetCategory: editAccountType === 'asset' ? editAssetCategory || null : null,
     });
     setAccounts((prev) => prev.map((a) => (a.id === updated.id ? updated : a)));
     setEditingAccountId(null);
@@ -897,6 +910,31 @@ export const Settings: React.FC<SettingsProps> = ({
                           </select>
                         </div>
                       </div>
+                      {newAccountType === 'asset' && (
+                        <div>
+                          <label
+                            htmlFor="new-asset-category"
+                            className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1"
+                          >
+                            Asset category
+                          </label>
+                          <select
+                            id="new-asset-category"
+                            value={newAssetCategory}
+                            onChange={(e) =>
+                              setNewAssetCategory(e.target.value as AssetCategory | '')
+                            }
+                            className="w-full px-2 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                          >
+                            <option value="">Uncategorized</option>
+                            {Object.entries(assetCategoryLabels).map(([value, label]) => (
+                              <option key={value} value={value}>
+                                {label}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      )}
                       <button
                         onClick={handleAddAccount}
                         disabled={!newAccountName.trim() || !newAccountUserId}
@@ -966,6 +1004,23 @@ export const Settings: React.FC<SettingsProps> = ({
                                     Liability
                                   </button>
                                 </div>
+                                {editAccountType === 'asset' && (
+                                  <select
+                                    aria-label="Asset category"
+                                    value={editAssetCategory}
+                                    onChange={(e) =>
+                                      setEditAssetCategory(e.target.value as AssetCategory | '')
+                                    }
+                                    className="px-2 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-600 text-gray-900 dark:text-white"
+                                  >
+                                    <option value="">Uncategorized</option>
+                                    {Object.entries(assetCategoryLabels).map(([value, label]) => (
+                                      <option key={value} value={value}>
+                                        {label}
+                                      </option>
+                                    ))}
+                                  </select>
+                                )}
                                 <div className="flex gap-1">
                                   <button
                                     onClick={handleSaveEditAccount}
@@ -1003,7 +1058,11 @@ export const Settings: React.FC<SettingsProps> = ({
                                   </span>
                                   <div className="text-xs mt-0.5 flex items-center gap-2 flex-wrap">
                                     <span className={`font-medium ${typeColor}`}>
-                                      {account.type === 'asset' ? 'Asset' : 'Liability'}
+                                      {account.type === 'asset'
+                                        ? account.assetCategory
+                                          ? assetCategoryLabels[account.assetCategory]
+                                          : 'Uncategorized asset'
+                                        : 'Liability'}
                                     </span>
                                     <span className="text-gray-400 dark:text-gray-500">•</span>
                                     <span className="text-gray-500 dark:text-gray-400">

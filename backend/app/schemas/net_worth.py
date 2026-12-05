@@ -1,6 +1,9 @@
 from datetime import datetime
+from typing import Literal, Self
 
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
+
+AssetCategory = Literal["cash", "investments", "retirement"]
 
 
 class AccountOut(BaseModel):
@@ -9,6 +12,7 @@ class AccountOut(BaseModel):
     householdId: str
     name: str
     type: str
+    assetCategory: AssetCategory | None = None
     createdAt: datetime | None = None
     updatedAt: datetime | None = None
 
@@ -20,19 +24,31 @@ class AccountOut(BaseModel):
             householdId=a.household_id,
             name=a.name,
             type=a.type,
+            assetCategory=a.asset_category,
             createdAt=a.created_at,
             updatedAt=a.updated_at,
         )
 
 
-class AccountCreateRequest(BaseModel):
+class AccountCategoryRequest(BaseModel):
+    type: str
+    assetCategory: AssetCategory | None = None
+
+    @model_validator(mode="after")
+    def validate_asset_category(self) -> Self:
+        if self.type != "asset" and self.assetCategory is not None:
+            raise ValueError("Only asset accounts can have an asset category")
+        return self
+
+
+class AccountCreateRequest(AccountCategoryRequest):
     id: str
     userId: str | None = None
     name: str
     type: str
 
 
-class AccountUpdateRequest(BaseModel):
+class AccountUpdateRequest(AccountCategoryRequest):
     name: str
     type: str
 

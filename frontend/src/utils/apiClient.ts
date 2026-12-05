@@ -1120,7 +1120,11 @@ export class ApiClient {
     const response = await ApiClient.apiFetch(`${this.API_BASE}/accounts/${account.id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: account.name, type: account.type }),
+      body: JSON.stringify({
+        name: account.name,
+        type: account.type,
+        assetCategory: account.assetCategory,
+      }),
     });
     if (!response.ok) throw new Error('Failed to update account');
     return response.json();

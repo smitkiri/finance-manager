@@ -332,3 +332,98 @@ async def test_net_worth_history_empty(client: AsyncClient):
     response = await client.get("/api/net-worth/history")
     assert response.status_code == 200
     assert response.json() == []
+
+
+@pytest.mark.asyncio
+async def test_asset_category_lifecycle(client: AsyncClient):
+    payload = {
+        "id": "categorized",
+        "userId": "default-user",
+        "name": "Savings",
+        "type": "asset",
+    }
+    created = await client.post("/api/accounts", json=payload)
+    assert created.json()["assetCategory"] is None
+    for category in ("cash", "investments", "retirement", None):
+        updated = await client.put(
+            "/api/accounts/categorized", json={**payload, "assetCategory": category}
+        )
+        assert updated.status_code == 200
+        assert updated.json()["assetCategory"] == category
+        accounts = (await client.get("/api/accounts")).json()
+        assert accounts[0]["assetCategory"] == category
+
+
+@pytest.mark.asyncio
+async def test_asset_category_create_and_liability_conversion(client: AsyncClient):
+    payload = {
+        "id": "categorized",
+        "userId": "default-user",
+        "name": "IRA",
+        "type": "asset",
+        "assetCategory": "retirement",
+    }
+    created = await client.post("/api/accounts", json=payload)
+    assert created.json()["assetCategory"] == "retirement"
+    updated = await client.put(
+        "/api/accounts/categorized", json={"name": "IRA renamed", "type": "asset"}
+    )
+    assert updated.json()["assetCategory"] == "retirement"
+    updated = await client.put(
+        "/api/accounts/categorized", json={"name": "Loan", "type": "liability"}
+    )
+    assert updated.json()["assetCategory"] is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("category", ["property", "", "CASH"])
+async def test_invalid_asset_category(client: AsyncClient, category: str):
+    response = await client.post(
+        "/api/accounts",
+        json={
+            "id": "bad",
+            "userId": "default-user",
+            "name": "Invalid",
+            "type": "asset",
+            "assetCategory": category,
+        },
+    )
+    assert response.status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_liability_cannot_have_asset_category(client: AsyncClient):
+    response = await client.post(
+        "/api/accounts",
+        json={
+            "id": "loan",
+            "userId": "default-user",
+            "name": "Loan",
+            "type": "liability",
+            "assetCategory": "cash",
+        },
+    )
+    assert response.status_code == 422
+
+
+@pytest.mark.parametrize("category", ["property", "", "CASH"])
+def test_asset_category_schema_rejects_unknown(category):
+    from pydantic import ValidationError
+
+    from app.schemas.net_worth import AccountCreateRequest
+
+    with pytest.raises(ValidationError):
+        AccountCreateRequest(
+            id="a", name="Invalid", type="asset", assetCategory=category
+        )
+
+
+def test_asset_category_schema_rejects_liability():
+    from pydantic import ValidationError
+
+    from app.schemas.net_worth import AccountCreateRequest
+
+    with pytest.raises(ValidationError):
+        AccountCreateRequest(
+            id="a", name="Loan", type="liability", assetCategory="cash"
+        )

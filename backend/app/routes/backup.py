@@ -392,6 +392,7 @@ async def restore(
                 created_by_user_id=_attribute(uploaded_attr),
                 name=acct.get("name", ""),
                 type=acct.get("type", "asset"),
+                asset_category=acct.get("asset_category"),
             )
             .on_conflict_do_nothing(index_elements=["id"])
         )
