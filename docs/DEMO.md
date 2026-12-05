@@ -59,10 +59,12 @@ In the Coolify UI for the demo app:
 After saving the scheduled task, click **Run Now** on it (the icon next to the task in the scheduled-tasks list). This triggers an immediate run. Watch the task's logs — you should see:
 
 ```
-demo reset: shifted N days; inserted 2 users, 3 sources, 579 transactions, 5 accounts
+demo reset: shifted N days; inserted 3 users, 3 sources, 921 transactions, 6 accounts
 ```
 
 If you see `refusing to run: demo mode is not enabled`, double-check that `FINANCE_MANAGER_DEMO_MODE=true` is set on the `backend` service and that you redeployed after adding it.
+
+The net-worth page includes Cash (checking and savings), Investments (brokerage), and Retirement (401k) accounts with balance history.
 
 Visit your demo URL — the dashboard, transactions, and net-worth pages should now have data, and the blue banner should be visible at the top of every page.
 

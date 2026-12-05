@@ -14884,19 +14884,22 @@
       "id": "acct-alice-checking",
       "user_id": "user-alice",
       "name": "Alice Checking",
-      "type": "asset"
+      "type": "asset",
+      "asset_category": "cash"
     },
     {
       "id": "acct-alice-savings",
       "user_id": "user-alice",
       "name": "Alice Savings",
-      "type": "asset"
+      "type": "asset",
+      "asset_category": "cash"
     },
     {
       "id": "acct-ben-checking",
       "user_id": "user-ben",
       "name": "Ben Checking",
-      "type": "asset"
+      "type": "asset",
+      "asset_category": "cash"
     },
     {
       "id": "acct-joint-card",
@@ -14908,7 +14911,15 @@
       "id": "acct-401k",
       "user_id": "user-alice",
       "name": "Alice 401k",
-      "type": "asset"
+      "type": "asset",
+      "asset_category": "retirement"
+    },
+    {
+      "id": "acct-alice-brokerage",
+      "user_id": "user-alice",
+      "name": "Alice Brokerage",
+      "type": "asset",
+      "asset_category": "investments"
     }
   ],
   "account_balances": [
@@ -16239,6 +16250,272 @@
       "id": "bal-01132",
       "account_id": "acct-401k",
       "balance": 45783.22,
+      "date": "2026-05-17",
+      "note": null
+    },
+    {
+      "id": "bal-01133",
+      "account_id": "acct-alice-brokerage",
+      "balance": 18758.58,
+      "date": "2023-05-01",
+      "note": null
+    },
+    {
+      "id": "bal-01134",
+      "account_id": "acct-alice-brokerage",
+      "balance": 18472.67,
+      "date": "2023-06-01",
+      "note": null
+    },
+    {
+      "id": "bal-01135",
+      "account_id": "acct-alice-brokerage",
+      "balance": 18016.92,
+      "date": "2023-07-01",
+      "note": null
+    },
+    {
+      "id": "bal-01136",
+      "account_id": "acct-alice-brokerage",
+      "balance": 18574.74,
+      "date": "2023-08-01",
+      "note": null
+    },
+    {
+      "id": "bal-01137",
+      "account_id": "acct-alice-brokerage",
+      "balance": 18472.94,
+      "date": "2023-09-01",
+      "note": null
+    },
+    {
+      "id": "bal-01138",
+      "account_id": "acct-alice-brokerage",
+      "balance": 18581.09,
+      "date": "2023-10-01",
+      "note": null
+    },
+    {
+      "id": "bal-01139",
+      "account_id": "acct-alice-brokerage",
+      "balance": 18092.0,
+      "date": "2023-11-01",
+      "note": null
+    },
+    {
+      "id": "bal-01140",
+      "account_id": "acct-alice-brokerage",
+      "balance": 18248.39,
+      "date": "2023-12-01",
+      "note": null
+    },
+    {
+      "id": "bal-01141",
+      "account_id": "acct-alice-brokerage",
+      "balance": 18168.88,
+      "date": "2024-01-01",
+      "note": null
+    },
+    {
+      "id": "bal-01142",
+      "account_id": "acct-alice-brokerage",
+      "balance": 18525.1,
+      "date": "2024-02-01",
+      "note": null
+    },
+    {
+      "id": "bal-01143",
+      "account_id": "acct-alice-brokerage",
+      "balance": 18554.27,
+      "date": "2024-03-01",
+      "note": null
+    },
+    {
+      "id": "bal-01144",
+      "account_id": "acct-alice-brokerage",
+      "balance": 18025.27,
+      "date": "2024-04-01",
+      "note": null
+    },
+    {
+      "id": "bal-01145",
+      "account_id": "acct-alice-brokerage",
+      "balance": 18387.28,
+      "date": "2024-05-01",
+      "note": null
+    },
+    {
+      "id": "bal-01146",
+      "account_id": "acct-alice-brokerage",
+      "balance": 17846.43,
+      "date": "2024-06-01",
+      "note": null
+    },
+    {
+      "id": "bal-01147",
+      "account_id": "acct-alice-brokerage",
+      "balance": 17317.26,
+      "date": "2024-07-01",
+      "note": null
+    },
+    {
+      "id": "bal-01148",
+      "account_id": "acct-alice-brokerage",
+      "balance": 17125.38,
+      "date": "2024-08-01",
+      "note": null
+    },
+    {
+      "id": "bal-01149",
+      "account_id": "acct-alice-brokerage",
+      "balance": 16705.34,
+      "date": "2024-09-01",
+      "note": null
+    },
+    {
+      "id": "bal-01150",
+      "account_id": "acct-alice-brokerage",
+      "balance": 16628.99,
+      "date": "2024-10-01",
+      "note": null
+    },
+    {
+      "id": "bal-01151",
+      "account_id": "acct-alice-brokerage",
+      "balance": 16313.0,
+      "date": "2024-11-01",
+      "note": null
+    },
+    {
+      "id": "bal-01152",
+      "account_id": "acct-alice-brokerage",
+      "balance": 16298.08,
+      "date": "2024-12-01",
+      "note": null
+    },
+    {
+      "id": "bal-01153",
+      "account_id": "acct-alice-brokerage",
+      "balance": 15901.47,
+      "date": "2025-01-01",
+      "note": null
+    },
+    {
+      "id": "bal-01154",
+      "account_id": "acct-alice-brokerage",
+      "balance": 15232.58,
+      "date": "2025-02-01",
+      "note": null
+    },
+    {
+      "id": "bal-01155",
+      "account_id": "acct-alice-brokerage",
+      "balance": 14842.84,
+      "date": "2025-03-01",
+      "note": null
+    },
+    {
+      "id": "bal-01156",
+      "account_id": "acct-alice-brokerage",
+      "balance": 14311.01,
+      "date": "2025-04-01",
+      "note": null
+    },
+    {
+      "id": "bal-01157",
+      "account_id": "acct-alice-brokerage",
+      "balance": 14984.61,
+      "date": "2025-05-01",
+      "note": null
+    },
+    {
+      "id": "bal-01158",
+      "account_id": "acct-alice-brokerage",
+      "balance": 14554.05,
+      "date": "2025-06-01",
+      "note": null
+    },
+    {
+      "id": "bal-01159",
+      "account_id": "acct-alice-brokerage",
+      "balance": 14920.74,
+      "date": "2025-07-01",
+      "note": null
+    },
+    {
+      "id": "bal-01160",
+      "account_id": "acct-alice-brokerage",
+      "balance": 14268.39,
+      "date": "2025-08-01",
+      "note": null
+    },
+    {
+      "id": "bal-01161",
+      "account_id": "acct-alice-brokerage",
+      "balance": 13868.48,
+      "date": "2025-09-01",
+      "note": null
+    },
+    {
+      "id": "bal-01162",
+      "account_id": "acct-alice-brokerage",
+      "balance": 13196.1,
+      "date": "2025-10-01",
+      "note": null
+    },
+    {
+      "id": "bal-01163",
+      "account_id": "acct-alice-brokerage",
+      "balance": 13231.53,
+      "date": "2025-11-01",
+      "note": null
+    },
+    {
+      "id": "bal-01164",
+      "account_id": "acct-alice-brokerage",
+      "balance": 12570.89,
+      "date": "2025-12-01",
+      "note": null
+    },
+    {
+      "id": "bal-01165",
+      "account_id": "acct-alice-brokerage",
+      "balance": 12752.34,
+      "date": "2026-01-01",
+      "note": null
+    },
+    {
+      "id": "bal-01166",
+      "account_id": "acct-alice-brokerage",
+      "balance": 13370.07,
+      "date": "2026-02-01",
+      "note": null
+    },
+    {
+      "id": "bal-01167",
+      "account_id": "acct-alice-brokerage",
+      "balance": 13094.76,
+      "date": "2026-03-01",
+      "note": null
+    },
+    {
+      "id": "bal-01168",
+      "account_id": "acct-alice-brokerage",
+      "balance": 13481.32,
+      "date": "2026-04-01",
+      "note": null
+    },
+    {
+      "id": "bal-01169",
+      "account_id": "acct-alice-brokerage",
+      "balance": 14024.03,
+      "date": "2026-05-01",
+      "note": null
+    },
+    {
+      "id": "bal-01170",
+      "account_id": "acct-alice-brokerage",
+      "balance": 14024.03,
       "date": "2026-05-17",
       "note": null
     }
